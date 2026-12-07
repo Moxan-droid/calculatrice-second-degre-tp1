@@ -12,6 +12,7 @@ venv/
 .coverage
 htmlcov/
 /work/
+/outputs/
 
 # Fichiers système
 .DS_Store
