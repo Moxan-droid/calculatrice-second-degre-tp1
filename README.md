@@ -1,2 +1,60 @@
-# calculatrice-second-degre-tp1
-Calculatrice Python du second degré pour le TP1 : calcul du discriminant, tests automatisés et GitHub Actions.
+# Calculatrice du second degré
+
+Petite application console qui résout une équation de la forme `ax² + bx + c = 0` à partir de trois coefficients entiers.
+
+## Objectif
+
+Calculer le discriminant `Δ = b² - 4ac`, puis afficher les racines réelles : deux si `Δ > 0`, une si `Δ = 0`, et aucune si `Δ < 0`.
+
+## Technologies
+
+- Python 3.12 ou plus récent
+- Bibliothèque standard Python (`unittest` pour les tests)
+- Git et GitHub Actions pour le versionnement et l'intégration continue
+
+## Lancer l'application
+
+Depuis la racine du dépôt :
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m calculatrice
+```
+
+L'application demande les valeurs de `a`, `b` et `c`. Le coefficient `a` doit être différent de zéro pour que l'équation soit du second degré.
+
+## Exécuter les tests
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m unittest discover -s tests -v
+```
+
+Le workflow GitHub Actions vérifie la syntaxe Python et exécute les tests sur chaque envoi vers `main` et chaque demande de fusion vers `main`.
+
+## Organisation du code
+
+- `src/calculatrice/calcul.py` : calcul du discriminant et des racines (logique métier).
+- `src/calculatrice/interface.py` : saisie et affichage dans la console (interface utilisateur).
+- `tests/test_calcul.py` : tests des cas `Δ > 0`, `Δ = 0`, `Δ < 0` et des entrées invalides.
+- `.github/workflows/ci.yml` : intégration continue.
+
+## Travail individuel
+
+Le TP est prévu pour un binôme. Pour ce dépôt réalisé seul, les deux responsabilités sont séparées dans des modules distincts : interface et calcul. La revue croisée est remplacée par une auto-revue documentée; aucune validation par un second étudiant n'est revendiquée. Les changements peuvent être développés sur une branche dédiée, puis intégrés après vérification de la liste de contrôle ci-dessous.
+
+## Liste de contrôle de revue
+
+- Les noms des fonctions et variables expliquent leur rôle.
+- Les trois cas du discriminant sont traités.
+- `a = 0` et les coefficients non entiers sont refusés clairement.
+- La logique de calcul est séparée de l'interface.
+- Les tests passent et la CI est verte.
+- L'application peut être lancée depuis la racine avec les instructions ci-dessus.
+
+Les présentations PowerPoint (stratégie de revue et rapport de deux diapositives) sont remises séparément avec le projet.
+
+## Limites connues
+
+Le projet affiche uniquement les solutions réelles, comme demandé. Les solutions complexes lorsque `Δ < 0` ne sont pas calculées.
+
