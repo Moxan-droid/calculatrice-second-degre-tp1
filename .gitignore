@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Outils et éditeurs
+.idea/
+.vscode/
+.pytest_cache/
+.coverage
+htmlcov/
+/work/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
