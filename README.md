@@ -1,6 +1,6 @@
 # Calculatrice du second degré
 
-Petite application console qui résout une équation de la forme `ax² + bx + c = 0` à partir de trois coefficients entiers.
+Petite application web en Python qui résout une équation de la forme `ax² + bx + c = 0` à partir de trois coefficients entiers.
 
 ## Objectif
 
@@ -12,16 +12,23 @@ Calculer le discriminant `Δ = b² - 4ac`, puis afficher les racines réelles : 
 - Bibliothèque standard Python (`unittest` pour les tests)
 - Git et GitHub Actions pour le versionnement et l'intégration continue
 
-## Lancer l'application
+## Lancer l'application dans GitHub Codespaces
 
-Depuis la racine du dépôt :
+Ouvre le dépôt dans un Codespace. Dans le terminal intégré, exécute :
+
+```bash
+export PYTHONPATH=src
+python -m calculatrice
+```
+
+Codespaces détecte le port `8000`. Ouvre l'onglet **Ports** puis clique sur l'icône de navigateur pour voir la calculatrice. La page permet de saisir `a`, `b` et `c`, puis affiche le discriminant et les solutions réelles. Le coefficient `a` doit être différent de zéro.
+
+Pour la lancer localement dans PowerShell, depuis la racine du dépôt :
 
 ```powershell
 $env:PYTHONPATH = "src"
 python -m calculatrice
 ```
-
-L'application demande les valeurs de `a`, `b` et `c`. Le coefficient `a` doit être différent de zéro pour que l'équation soit du second degré.
 
 ## Exécuter les tests
 
@@ -35,7 +42,8 @@ Le workflow GitHub Actions vérifie la syntaxe Python et exécute les tests sur 
 ## Organisation du code
 
 - `src/calculatrice/calcul.py` : calcul du discriminant et des racines (logique métier).
-- `src/calculatrice/interface.py` : saisie et affichage dans la console (interface utilisateur).
+- `src/calculatrice/interface.py` : serveur web léger et point d'accès au calcul.
+- `src/calculatrice/web/index.html` : interface web de saisie et d'affichage.
 - `tests/test_calcul.py` : tests des cas `Δ > 0`, `Δ = 0`, `Δ < 0` et des entrées invalides.
 - `.github/workflows/ci.yml` : intégration continue.
 
