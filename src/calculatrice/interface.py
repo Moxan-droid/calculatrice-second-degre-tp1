@@ -1,41 +1,81 @@
-"""Interface console de la calculatrice."""
+"""Interface web locale de la calculatrice, sans dépendance externe."""
 
-from calculatrice.calcul import Resultat, resoudre
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+
+from calculatrice.calcul import resoudre
 
 
-def lire_entier(nom: str, *, non_nul: bool = False) -> int:
-    """Demande un entier à l'utilisateur et répète la demande si besoin."""
-    while True:
-        valeur = input(f"{nom} = ").strip()
+PAGE = Path(__file__).parent / "web" / "index.html"
+
+
+class GestionnaireCalculatrice(BaseHTTPRequestHandler):
+    """Sert la page et expose le calcul sous forme d'API JSON."""
+
+    def do_GET(self) -> None:
+        if self.path not in ("/", "/index.html"):
+            self.send_error(404, "Page introuvable")
+            return
+
+        contenu = PAGE.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(contenu)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(contenu)
+
+    def do_POST(self) -> None:
+        if self.path != "/api/resoudre":
+            self._envoyer_json({"erreur": "Adresse introuvable."}, 404)
+            return
+
         try:
-            resultat = int(valeur)
-        except ValueError:
-            print("Veuillez saisir un nombre entier.")
-            continue
+            longueur = int(self.headers.get("Content-Length", "0"))
+            if longueur <= 0 or longueur > 4096:
+                raise ValueError("Requête invalide.")
+            donnees = json.loads(self.rfile.read(longueur))
+            if not isinstance(donnees, dict):
+                raise ValueError("Les coefficients doivent être fournis.")
 
-        if non_nul and resultat == 0:
-            print("a doit être différent de 0 pour une équation du second degré.")
-            continue
-        return resultat
+            coefficients = [donnees.get(nom) for nom in ("a", "b", "c")]
+            if any(type(valeur) is not int for valeur in coefficients):
+                raise ValueError("Saisis un nombre entier pour a, b et c.")
 
+            resultat = resoudre(*coefficients)
+            self._envoyer_json(
+                {
+                    "discriminant": resultat.discriminant,
+                    "racines": resultat.racines,
+                }
+            )
+        except (json.JSONDecodeError, UnicodeDecodeError, ValueError) as erreur:
+            self._envoyer_json({"erreur": str(erreur)}, 400)
 
-def formater_resultat(resultat: Resultat) -> str:
-    """Construit le texte français à afficher pour le résultat."""
-    lignes = [f"Discriminant Delta = {resultat.discriminant}"]
-    if resultat.discriminant < 0:
-        lignes.append("Pas de solution réelle.")
-    elif resultat.discriminant == 0:
-        lignes.append(f"Une solution réelle : x = {resultat.racines[0]:g}")
-    else:
-        lignes.append(f"Deux solutions réelles : x1 = {resultat.racines[0]:g}, x2 = {resultat.racines[1]:g}")
-    return "\n".join(lignes)
+    def _envoyer_json(self, contenu: dict[str, object], statut: int = 200) -> None:
+        corps = json.dumps(contenu, ensure_ascii=False).encode("utf-8")
+        self.send_response(statut)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(corps)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(corps)
+
+    def log_message(self, format: str, *args: object) -> None:
+        """Garde les journaux du serveur discrets dans le terminal."""
 
 
 def lancer() -> None:
-    """Lance l'application console."""
-    print("Calculatrice d'équations du second degré : ax^2 + bx + c = 0")
-    a = lire_entier("a", non_nul=True)
-    b = lire_entier("b")
-    c = lire_entier("c")
-    print(formater_resultat(resoudre(a, b, c)))
+    """Lance l'interface web et écoute le port configuré par l'environnement."""
+    port = int(os.environ.get("PORT", "8000"))
+    serveur = ThreadingHTTPServer(("0.0.0.0", port), GestionnaireCalculatrice)
+    print(f"Calculatrice prête sur le port {port}. Ouvre l'aperçu du port dans Codespaces.")
+    try:
+        serveur.serve_forever()
+    except KeyboardInterrupt:
+        print("\nArrêt de la calculatrice.")
+    finally:
+        serveur.server_close()
 
