@@ -9,7 +9,8 @@ Calculer le discriminant `Δ = b² - 4ac`, puis afficher les racines réelles : 
 ## Technologies
 
 - Python 3.12 ou plus récent
-- Bibliothèque standard Python (`unittest` pour les tests)
+- Bibliothèque standard Python et `unittest` pour les tests
+- Construction du paquet avec `build`
 - Git et GitHub Actions pour le versionnement et l'intégration continue
 
 ## Lancer l'application dans GitHub Codespaces
@@ -37,7 +38,7 @@ $env:PYTHONPATH = "src"
 python -m unittest discover -s tests -v
 ```
 
-Le workflow GitHub Actions vérifie la syntaxe Python et exécute les tests sur chaque envoi vers `main` et chaque demande de fusion vers `main`.
+Le workflow GitHub Actions vérifie la syntaxe, construit le paquet Python et exécute les tests sur chaque envoi vers `main` et chaque demande de fusion vers `main`.
 
 ## Organisation du code
 
@@ -45,6 +46,7 @@ Le workflow GitHub Actions vérifie la syntaxe Python et exécute les tests sur 
 - `src/calculatrice/interface.py` : serveur web léger et point d'accès au calcul.
 - `src/calculatrice/web/index.html` : interface web de saisie et d'affichage.
 - `tests/test_calcul.py` : tests des cas `Δ > 0`, `Δ = 0`, `Δ < 0` et des entrées invalides.
+- `tests/test_interface.py` : tests HTTP de la page, du calcul et du refus de `a = 0`.
 - `.github/workflows/ci.yml` : intégration continue.
 
 ## Travail individuel
@@ -57,7 +59,7 @@ Le TP est prévu pour un binôme. Pour ce dépôt réalisé seul, les deux respo
 - Les trois cas du discriminant sont traités.
 - `a = 0` et les coefficients non entiers sont refusés clairement.
 - La logique de calcul est séparée de l'interface.
-- Les tests passent et la CI est verte.
+- Les tests passent, le paquet se construit et la CI est verte.
 - L'application peut être lancée depuis la racine avec les instructions ci-dessus.
 
 Les présentations PowerPoint (stratégie de revue et rapport de deux diapositives) sont remises séparément avec le projet.

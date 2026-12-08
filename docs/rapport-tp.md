@@ -7,7 +7,7 @@ Contenu source pour le rapport de deux diapositives. Le document présente expli
 - Lecture des consignes et définition du comportement attendu.
 - Séparation du programme en interface web, calcul et tests.
 - Initialisation d'un dépôt Git local et préparation du workflow GitHub Actions.
-- Vérification des trois cas du discriminant et des entrées invalides.
+- Tests du calcul et de l'interface HTTP; construction du paquet dans la CI.
 - Adaptation individuelle : les responsabilités normalement partagées sont gardées dans des modules distincts.
 
 ## Diapositive 2 — Difficultés, apports et limites
