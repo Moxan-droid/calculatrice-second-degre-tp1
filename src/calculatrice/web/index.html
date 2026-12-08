@@ -3,20 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f7fb">
+  <meta name="theme-color" content="#05070a">
   <title>Calculatrice du second degré</title>
   <style>
     :root {
-      color-scheme: light;
-      --ink: #17243a;
-      --muted: #63718a;
-      --blue: #335de7;
-      --blue-dark: #2449c4;
-      --line: #e3eaf3;
-      --paper: #ffffff;
-      --wash: #f4f7fb;
-      --green: #17694a;
-      --red: #a52a38;
+      color-scheme: dark;
+      --ink: #ffffff;
+      --muted: #d9dde3;
+      --lemon: #dfff4f;
+      --line: #dfff4f55;
+      --glass: #dfff4f12;
+      --red: #ff9caa;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,36 +22,40 @@
       padding: 36px 18px;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 14% 14%, #e6eeff 0, transparent 28rem), var(--wash);
+      overflow-x: hidden;
+      background: #05070a;
       color: var(--ink);
       font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    main { width: min(100%, 720px); }
-    .eyebrow { margin: 0 0 8px; color: var(--blue); font-size: .8rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; }
+    #vagues { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+    main { position: relative; z-index: 1; width: min(100%, 720px); }
+    .eyebrow { margin: 0 0 8px; color: var(--lemon); font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; color: #fff; font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.08; letter-spacing: -.045em; text-shadow: 0 2px 28px #dfff4f24; }
     .intro { max-width: 550px; margin: 14px 0 25px; color: var(--muted); }
-    .card { padding: clamp(22px, 5vw, 38px); border: 1px solid var(--line); border-radius: 24px; background: var(--paper); box-shadow: 0 22px 60px #263a5b12; }
-    .equation { margin: 0 0 25px; padding: 16px 18px; border-radius: 15px; background: #f1f5ff; color: #263c79; text-align: center; font-size: clamp(1.15rem, 4vw, 1.55rem); font-weight: 750; }
+    .card { padding: clamp(22px, 5vw, 38px); border: 1px solid #dfff4f88; border-radius: 24px; background: linear-gradient(135deg, #dfff4f18, #ffffff08 55%, #dfff4f0b); box-shadow: 0 24px 80px #0009, inset 0 1px #ffffff1a, 0 0 38px #dfff4f12; backdrop-filter: blur(22px) saturate(125%); -webkit-backdrop-filter: blur(22px) saturate(125%); }
+    .equation { margin: 0 0 25px; padding: 16px 18px; border: 1px solid #dfff4f44; border-radius: 15px; background: #dfff4f16; color: #fff; text-align: center; font-size: clamp(1.15rem, 4vw, 1.55rem); font-weight: 750; box-shadow: inset 0 1px #ffffff14; }
     .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    label { display: block; margin: 0 0 7px; color: #3f4d63; font-size: .92rem; font-weight: 700; }
-    input { width: 100%; height: 52px; padding: 0 14px; border: 1px solid #cad4e2; border-radius: 12px; color: var(--ink); background: #fff; font: inherit; font-size: 1.1rem; }
-    input:focus { outline: 3px solid #335de72a; border-color: var(--blue); }
-    button { width: 100%; min-height: 54px; margin-top: 21px; border: 0; border-radius: 13px; background: var(--blue); color: white; font: inherit; font-weight: 800; cursor: pointer; transition: background .15s, transform .15s; }
-    button:hover { background: var(--blue-dark); transform: translateY(-1px); }
-    button:focus-visible { outline: 3px solid #17243a; outline-offset: 3px; }
+    label { display: block; margin: 0 0 7px; color: #fff; font-size: .92rem; font-weight: 700; }
+    input { width: 100%; height: 52px; padding: 0 14px; border: 1px solid #ffffff4d; border-radius: 12px; color: #fff; background: #05070acc; font: inherit; font-size: 1.1rem; box-shadow: inset 0 1px #ffffff0b; }
+    input:focus { outline: 3px solid #dfff4f44; border-color: var(--lemon); }
+    button { width: 100%; min-height: 54px; margin-top: 21px; border: 1px solid #efffa0; border-radius: 13px; background: var(--lemon); color: #101309; font: inherit; font-weight: 850; cursor: pointer; box-shadow: 0 8px 28px #dfff4f2c; transition: background .18s, transform .18s, box-shadow .18s; }
+    button:hover { background: #efff99; transform: translateY(-2px); box-shadow: 0 12px 36px #dfff4f52; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     .result { min-height: 26px; margin-top: 22px; padding: 0 2px; }
     .result:empty { display: none; }
-    .result-box { padding: 17px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcff; }
+    .result-box { padding: 17px 18px; border: 1px solid #dfff4f66; border-radius: 14px; background: #dfff4f12; backdrop-filter: blur(14px); }
     .result-box h2 { margin: 0 0 7px; font-size: 1rem; }
-    .result-box p { margin: 3px 0; color: #36465e; }
-    .result-box.error { border-color: #f2ccd1; background: #fff7f8; color: var(--red); }
+    .result-box p { margin: 3px 0; color: #fff; }
+    .result-box.success h2 { color: var(--lemon); }
+    .result-box.error { border-color: #ff9caa88; background: #ff9caa18; color: var(--red); }
     .result-box.error p { color: var(--red); }
-    .result-box.success h2 { color: var(--green); }
     .hint { margin: 14px 0 0; color: var(--muted); font-size: .86rem; text-align: center; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     @media (max-width: 520px) { body { padding: 24px 14px; } .fields { gap: 9px; } input { padding: 0 10px; } }
   </style>
 </head>
 <body>
+  <canvas id="vagues" aria-hidden="true"></canvas>
   <main>
     <p class="eyebrow">Outil de mathématiques</p>
     <h1>Calculatrice du second degré</h1>
@@ -76,6 +77,75 @@
   <script>
     const formulaire = document.querySelector("#formulaire");
     const zoneResultat = document.querySelector("#resultat");
+
+    // Une lueur citron suit doucement le pointeur; de fines vagues s'élargissent
+    // à chaque mouvement de souris ou de doigt, derrière le contenu.
+    const toile = document.querySelector("#vagues");
+    const pinceau = toile.getContext("2d");
+    const mouvementsReduits = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let largeur = 0;
+    let hauteur = 0;
+    let ratio = 1;
+    let pointeur = { x: -1000, y: -1000, cibleX: -1000, cibleY: -1000, visible: false };
+    let vagues = [];
+    let dernierAnneau = 0;
+
+    function redimensionner() {
+      ratio = Math.min(window.devicePixelRatio || 1, 2);
+      largeur = window.innerWidth;
+      hauteur = window.innerHeight;
+      toile.width = Math.round(largeur * ratio);
+      toile.height = Math.round(hauteur * ratio);
+      pinceau.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    window.addEventListener("resize", redimensionner);
+    redimensionner();
+
+    window.addEventListener("pointermove", (evenement) => {
+      pointeur.cibleX = evenement.clientX;
+      pointeur.cibleY = evenement.clientY;
+      pointeur.visible = true;
+      const maintenant = performance.now();
+      if (!mouvementsReduits && maintenant - dernierAnneau > 75) {
+        vagues.push({ x: evenement.clientX, y: evenement.clientY, rayon: 2, vie: 1 });
+        if (vagues.length > 22) vagues.shift();
+        dernierAnneau = maintenant;
+      }
+    }, { passive: true });
+
+    window.addEventListener("pointerleave", () => { pointeur.visible = false; });
+
+    function dessinerVagues() {
+      pinceau.clearRect(0, 0, largeur, hauteur);
+      pointeur.x += (pointeur.cibleX - pointeur.x) * .16;
+      pointeur.y += (pointeur.cibleY - pointeur.y) * .16;
+
+      if (pointeur.visible) {
+        const halo = pinceau.createRadialGradient(pointeur.x, pointeur.y, 0, pointeur.x, pointeur.y, 260);
+        halo.addColorStop(0, "rgba(223, 255, 79, 0.13)");
+        halo.addColorStop(.45, "rgba(223, 255, 79, 0.055)");
+        halo.addColorStop(1, "rgba(223, 255, 79, 0)");
+        pinceau.fillStyle = halo;
+        pinceau.fillRect(0, 0, largeur, hauteur);
+      }
+
+      if (!mouvementsReduits) {
+        vagues = vagues.filter((vague) => vague.vie > 0);
+        for (const vague of vagues) {
+          pinceau.beginPath();
+          pinceau.ellipse(vague.x, vague.y, vague.rayon * 1.28, vague.rayon * .72, -.24, 0, Math.PI * 2);
+          pinceau.strokeStyle = `rgba(223, 255, 79, ${vague.vie * .25})`;
+          pinceau.lineWidth = 1.2;
+          pinceau.stroke();
+          vague.rayon += 1.55;
+          vague.vie -= .008;
+        }
+      }
+      requestAnimationFrame(dessinerVagues);
+    }
+
+    dessinerVagues();
 
     function afficher(titre, lignes, type = "success") {
       const cadre = document.createElement("section");
