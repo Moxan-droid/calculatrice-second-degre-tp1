@@ -4,14 +4,14 @@ Contenu source pour la présentation du TP (10 diapositives maximum). Le projet 
 
 ## Diapositive 1 — Calculatrice du second degré
 
-- Application console en Python pour `ax^2 + bx + c = 0`.
+- Application web en Python pour `ax^2 + bx + c = 0`.
 - But du TP : pratiquer GitHub, la revue de code, les tests et la CI.
 - Travail individuel : responsabilités interface et calcul séparées.
 
 ## Diapositive 2 — Périmètre et rôles
 
 - `calcul.py` calcule le discriminant et les racines réelles.
-- `interface.py` lit les coefficients et affiche le résultat.
+- `interface.py` sert l'interface web et transmet les coefficients à la logique de calcul.
 - `tests/test_calcul.py` couvre les cas de calcul et les entrées invalides.
 - Hypothèse validée : `a` doit être différent de zéro; les racines complexes sont hors périmètre.
 
@@ -19,7 +19,7 @@ Contenu source pour la présentation du TP (10 diapositives maximum). Le projet 
 
 - `main` contient une version intégrée et vérifiable.
 - `feature/calcul` porte la logique métier et ses tests.
-- `feature/interface` porte les interactions console.
+- `feature/interface` porte l'interface web et les interactions utilisateur.
 - Chaque changement passe par une pull request et la CI avant intégration.
 - En solo, l'auto-revue est indiquée clairement; elle ne compte pas comme revue croisée.
 
