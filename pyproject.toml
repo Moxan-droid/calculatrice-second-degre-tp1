@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calculatrice-second-degre"
+version = "0.1.0"
+description = "Calculatrice web pour les équations du second degré"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+calculatrice = "calculatrice.interface:lancer"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+calculatrice = ["web/*.html"]
+
