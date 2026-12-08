@@ -13,6 +13,9 @@ venv/
 htmlcov/
 /work/
 /outputs/
+/dist/
+/build/
+*.egg-info/
 
 # Fichiers système
 .DS_Store
