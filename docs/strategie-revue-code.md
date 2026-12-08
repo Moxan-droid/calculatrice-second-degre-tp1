@@ -60,9 +60,9 @@ Contenu source pour la présentation du TP (10 diapositives maximum). Le projet 
 
 ## Diapositive 9 — Résultats de la vérification
 
-- Six tests couvrent les trois cas du discriminant, `a = 0`, les types invalides et `a` négatif.
+- Neuf tests couvrent les trois cas du discriminant, les entrées invalides et les réponses HTTP de l'interface.
 - Exemple exécuté : `a = 1`, `b = -3`, `c = 2` donne `Delta = 1` et deux racines réelles.
-- La même commande de test est utilisée localement et par la CI.
+- GitHub Actions construit le paquet puis exécute les tests à chaque push et pull request.
 
 ## Diapositive 10 — Bilan et limites
 
